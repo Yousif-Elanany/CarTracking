@@ -31,6 +31,14 @@ class SettingRepository {
       rethrow;
     }
   }
+  Future<List<BranchModel>> getBranches() async {
+    try {
+      final data = await apiService.getBranches();
+      return data;
+    } catch (e) {
+      rethrow;
+    }
+  }
 
   Future<String> addCarStatus(String statusName) async {
     try {
@@ -68,14 +76,7 @@ class SettingRepository {
     }
   }
 
-  Future<List<BranchModel>> getBranches() async {
-    try {
-      final data = await apiService.getBranches();
-      return data;
-    } catch (e) {
-      rethrow;
-    }
-  }
+
 
   Future<String> addBranch(
     String branchName,
@@ -164,7 +165,7 @@ class SettingRepository {
   }
 
   Future<String> addCar(String carName, String carPlate, String carTypeId,
-      bool carBranchId, String carStatusId, String note) async {
+      String carBranchId, String carStatusId, String note) async {
     try {
       final data = await apiService.addCar(
           carName, carPlate, carTypeId, carBranchId, carStatusId, note);

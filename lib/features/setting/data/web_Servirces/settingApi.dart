@@ -673,7 +673,7 @@ class SettingsApiService {
     String carName,
     String carPlate,
     String carTypeId,
-    bool carBranchId,
+    String carBranchId,
     String carStatusId,
     String note,
   ) async {
@@ -682,9 +682,9 @@ class SettingsApiService {
         'Car/Add-Car',
         data: {
           "carName": carName,
-          "carPlate": carPlate,
+          "carPlate": carPlate.toString(),
           "carTypeId": carTypeId,
-          "carBranchId": carTypeId,
+          "carBranchId": carBranchId,
           "carStatusId": carStatusId,
           "note": note
         },

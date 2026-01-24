@@ -38,4 +38,14 @@ class DashboardRepository {
       rethrow;
     }
   }
+  Future<String> addCar(String carName, String carPlate, String carTypeId,
+      bool carBranchId, String carStatusId, String note) async {
+    try {
+      final data = await apiService.addCar(
+          carName, carPlate, carTypeId, carBranchId, carStatusId, note);
+      return data;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

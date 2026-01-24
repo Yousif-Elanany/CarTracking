@@ -1,6 +1,8 @@
 import 'package:car_tracking/features/dashboard/business_logic/dashBoard_cubit.dart';
 import 'package:car_tracking/features/dashboard/business_logic/dashBoard_states.dart';
 import 'package:car_tracking/features/setting/business_logic/setting_states.dart';
+import 'package:car_tracking/features/setting/data/Models/BranchModel.dart';
+import 'package:car_tracking/features/setting/data/Models/carStatus.dart';
 import 'package:car_tracking/features/setting/widgets/carTrackerWidget.dart';
 import 'package:car_tracking/presentation/widgets/CustomBtn.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +19,8 @@ class carTrackerScreenPage extends StatefulWidget {
 class _carTrackerScreenPageState extends State<carTrackerScreenPage> {
   List<CarTrackerModel> carsList = [];
 
+  List<BranchModel> branches = [];
+  List<CarStatusModel> carStates = [];
   @override
   void initState() {
     // TODO: implement initState
@@ -35,6 +39,10 @@ class _carTrackerScreenPageState extends State<carTrackerScreenPage> {
               carsList = state.model;
             }
             if (state is deleteCarSuccess) {
+              carsList =
+                  BlocProvider.of<dashBoardCubit>(context).getcarTrackers();
+            }
+            if (state is addCarSuccess) {
               carsList =
                   BlocProvider.of<dashBoardCubit>(context).getcarTrackers();
             }

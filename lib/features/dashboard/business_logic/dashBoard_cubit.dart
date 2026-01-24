@@ -47,4 +47,18 @@ class dashBoardCubit extends Cubit<dashBoardState> {
       emit(deleteCarFailure(e.toString()));
     }
   }
+  addCar(String carName, String carPlate, String carTypeId, carBranchId,
+      String carStatusId, String note) {
+    emit(addCarLoading());
+    try {
+      dashboardrepository
+          .addCar(carName, carPlate, carTypeId, carBranchId, carStatusId, note)
+          .then((cars) {
+        emit(addCarSuccess(cars));
+        getcarTrackers();
+      });
+    } catch (e) {
+      emit(addCarFailure(e.toString()));
+    }
+  }
 }

@@ -44,6 +44,8 @@ class settingCubit extends Cubit<settingState> {
       settingrepository.getCarTypes().then((cars) {
         emit(carTypeSuccess(cars));
         carTypeList = cars;
+        emit(carTypeSuccess(cars));
+
       });
     } catch (e) {
       emit(carTypeFailure(e.toString()));
@@ -64,6 +66,21 @@ class settingCubit extends Cubit<settingState> {
     return carStatusList;
   }
 
+  List<BranchModel> getBranches() {
+    emit(GetBranchesLoading());
+    try {
+      settingrepository.getBranches().then((cars) {
+        emit(GetBranchesSuccess(cars));
+
+        getCities();
+
+        branchesList = cars;
+      });
+    } catch (e) {
+      emit(GetBranchesFailure(e.toString()));
+    }
+    return branchesList;
+  }
   addCarStatus(String statusName) {
     emit(addCarStatusLoading());
     try {
@@ -110,21 +127,6 @@ class settingCubit extends Cubit<settingState> {
     }
   }
 
-  List<BranchModel> getBranches() {
-    emit(GetBranchesLoading());
-    try {
-      settingrepository.getBranches().then((cars) {
-        emit(GetBranchesSuccess(cars));
-
-        getCities();
-
-        branchesList = cars;
-      });
-    } catch (e) {
-      emit(GetBranchesFailure(e.toString()));
-    }
-    return branchesList;
-  }
 
   addBranch(
     String branchName,
@@ -239,7 +241,7 @@ class settingCubit extends Cubit<settingState> {
     }
   }
 
-  addCar(String carName, String carPlate, String carTypeId, carBranchId,
+  addCar(String carName, String carPlate, String carTypeId,String carBranchId,
       String carStatusId, String note) {
     emit(AddCarLoading());
     try {

@@ -1,3 +1,4 @@
+import 'package:car_tracking/features/dashboard/business_logic/dashBoard_cubit.dart';
 import 'package:car_tracking/features/setting/business_logic/setting_cubit.dart';
 import 'package:car_tracking/features/setting/business_logic/setting_states.dart';
 import 'package:car_tracking/features/setting/data/Models/BranchModel.dart';
@@ -35,9 +36,9 @@ class _addCarPageState extends State<addCarPage> {
   @override
   void initState() {
     super.initState();
-    carTypes = BlocProvider.of<settingCubit>(context).getCarTypes();
     branches = BlocProvider.of<settingCubit>(context).getBranches();
     carStates = BlocProvider.of<settingCubit>(context).getCarStatus();
+
   }
 
   // void _loadDropdownData() async {
@@ -60,7 +61,7 @@ class _addCarPageState extends State<addCarPage> {
         body: BlocConsumer<settingCubit, settingState>(
           listener: (context, state) {
             if(state is AddCarSuccess){
-
+              BlocProvider.of<settingCubit>(context).getCars();
               Navigator.pop(context);
             }
             if (state is GetBranchesSuccess) {
@@ -71,6 +72,7 @@ class _addCarPageState extends State<addCarPage> {
             }
             if (state is carTypeSuccess) {
               carTypes = state.model;
+              carTypes = BlocProvider.of<settingCubit>(context).carTypeList;
             }
           },
           builder: (context, state) {
@@ -169,7 +171,7 @@ class _addCarPageState extends State<addCarPage> {
                                   CustomDropdown<CarTypeModel>(
                                     hint: 'Type',
                                     value: selectedType,
-                                    items: carTypes,
+                                    items: BlocProvider.of<settingCubit>(context).carTypeList,
                                     itemAsString: (CarTypeModel item) =>
                                         item.carTypeName,
                                     onChanged: (val) => setState(() {
@@ -200,8 +202,8 @@ class _addCarPageState extends State<addCarPage> {
                                         item.branchName,
                                     onChanged: (val) => setState(() {
                                       selectedBranch = val;
-                                      selectedTypeId = selectedBranch?.id;
-                                      print(selectedTypeId);
+                                      selectedBranchId = selectedBranch?.id;
+                                      print(selectedBranchId);
                                     }),
                                   ),
 
@@ -257,9 +259,9 @@ class _addCarPageState extends State<addCarPage> {
                                             selectedStateId.toString(),
                                             notesController.text,
                                           );
+                                     await  BlocProvider.of<dashBoardCubit>(context).getcarTrackers();
 
-                                          Navigator.pop(
-                                              context); // يقفل الشييت بعد الفلترة
+                                          // يقفل الشييت بعد الفلترة
                                         }
                                       },
                                     ),

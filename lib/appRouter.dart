@@ -123,7 +123,7 @@ final GoRouter appRouter = GoRouter(
       builder: (context, state) => BlocProvider(
           create: (_) => settingCubit(SettingRepository(
                 SettingsApiService(),
-              )),
+              ))..getCarTypes(),
           child: addCarPage()),
     ),
     GoRoute(
