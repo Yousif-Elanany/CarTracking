@@ -34,11 +34,11 @@ class _HistoryMapState extends State<HistoryMap> {
     // التحقق من تفعيل الخدمة
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      // عرض رسالة في حالة عدم تفعيل الخدمة
+      // عرض رسالة أو فتح إعدادات الموقع
       return;
     }
 
-    // التحقق من إذن الوصول إلى الموقع
+    // التحقق من إذن الوصول للموقع
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
@@ -50,7 +50,8 @@ class _HistoryMapState extends State<HistoryMap> {
 
     // الحصول على الموقع الحالي
     Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high);
+        locationSettings: const LocationSettings(
+            accuracy: LocationAccuracy.high, distanceFilter: 0));
 
     setState(() {
       _currentPosition = position;
@@ -58,31 +59,36 @@ class _HistoryMapState extends State<HistoryMap> {
         target: LatLng(_currentPosition.latitude, _currentPosition.longitude),
         zoom: 16.0,
       );
-      _markers.clear(); // إزالة الماركر القديم
+      _markers.clear();
       _markers.add(Marker(
-        markerId: MarkerId('car'),
+        markerId: const MarkerId('car'),
         position: carPosition,
-        infoWindow: InfoWindow(title: 'موقع السيارة'),
+        infoWindow: const InfoWindow(title: 'موقع السيارة'),
       ));
     });
 
-    // تحديث الموقع كل 5 ثواني
-    Geolocator.getPositionStream(desiredAccuracy: LocationAccuracy.high)
-        .listen((Position position) {
+    // تحديث الموقع بشكل مستمر
+    Geolocator.getPositionStream(
+      locationSettings: const LocationSettings(
+        accuracy: LocationAccuracy.high,
+        distanceFilter: 0, // كل حركة يتم التحديث
+      ),
+    ).listen((Position position) {
       setState(() {
         _currentPosition = position;
         _cameraPosition = CameraPosition(
           target: LatLng(_currentPosition.latitude, _currentPosition.longitude),
           zoom: 16.0,
         );
-        _markers.clear(); // إزالة الماركر القديم
+        _markers.clear();
         _markers.add(Marker(
-          markerId: MarkerId('car'),
+          markerId: const MarkerId('car'),
           position: LatLng(_currentPosition.latitude, _currentPosition.longitude),
-          infoWindow: InfoWindow(title: 'موقع السيارة'),
+          infoWindow: const InfoWindow(title: 'موقع السيارة'),
         ));
       });
-      _mapController?.animateCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+      _mapController?.animateCamera(
+          CameraUpdate.newCameraPosition(_cameraPosition));
     });
   }
 
